@@ -164,7 +164,7 @@ export default function ManageShoes() {
             if (shoes.length === 1 && currentPage > 1) {
                 setCurrentPage((p) => p - 1);
             } else {
-                setReloadKey((k) => k + 1);
+                setResetReloadKeyloadKey((k) => k + 1);
             }
         } catch (e) {
             console.error(e?.response?.data?.message || e?.message || "Xóa thất bại");

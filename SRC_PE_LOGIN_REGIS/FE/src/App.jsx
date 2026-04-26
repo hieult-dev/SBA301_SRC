@@ -6,6 +6,10 @@ import SaveShoes from "./components/SaveShoes";
 
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import Home from "./components/Home";
+import Login from "./components/Login";
+import Register from "./components/Register";
+import AuthGuard from "./components/AuthGuard";
 
 function App() {
   return (
@@ -13,11 +17,17 @@ function App() {
       <Header />
       <div style={{ flex: 1 }}>
         <Routes>
-          {/* TODO [EXAM] ROUTES: Bạn có thể để nguyên hoặc đổi tên url cho tường minh. Nhớ map trúng thẻ Component nha */}
-          <Route path="/" element={<ManageShoes />} />
-          <Route path="/add-shoes" element={<SaveShoes />} />
-          <Route path="/shoes/:id" element={<ShoesDetail />} />
-          <Route path="/update-shoes/:id" element={<SaveShoes />} />
+          {/* Public Routes */}
+          <Route path="/" element={<Home />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+
+          {/* Protected Routes */}
+          <Route path="/manager" element={<AuthGuard><ManageShoes /></AuthGuard>} />
+          <Route path="/add-shoes" element={<AuthGuard><SaveShoes /></AuthGuard>} />
+          <Route path="/shoes/:id" element={<AuthGuard><ShoesDetail /></AuthGuard>} />
+          <Route path="/update-shoes/:id" element={<AuthGuard><SaveShoes /></AuthGuard>} />
+
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </div>

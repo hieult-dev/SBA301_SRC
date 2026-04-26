@@ -182,6 +182,21 @@ export default function ManageShoes() {
 
     return (
         <div className="home-contentBox">
+            <div style={{ padding: '10px 20px', display: "flex", gap: "20px" }}>
+                <span 
+                    onClick={() => navigate('/')} 
+                    style={{ color: "#0056b3", textDecoration: "underline", cursor: "pointer", fontSize: "16px" }}
+                >
+                    Trang Chủ
+                </span>
+                <span 
+                    onClick={() => navigate('/manager')} 
+                    style={{ color: "#0056b3", textDecoration: "underline", cursor: "pointer", fontSize: "16px" }}
+                >
+                    Danh Sách Khách Hàng
+                </span>
+            </div>
+
             <h3 style={{ padding: 16 }}>Shoes list</h3>
 
             <div style={{ padding: "0 16px 16px" }}>
